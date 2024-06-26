@@ -30,7 +30,7 @@ int result = 0;
 result = flowers / 2;
 // result now equals 5
 ```
-We can easily change the value of a variable. In the code above, `result` was equal to 0, then we quickly set it to equal whatever `(flowers / 2)` is.
+We can easily change the value of a variable. In the code above, `result` was initially equal to 0, then we quickly set it to equal whatever `(flowers / 2)` is.
 
 This may seem strange, but we can absolutely use the following code: `flowers = flowers / 2;`. `flowers` starts off by equaling 10. This statement says, "`flowers` new value is going to equal `flowers` (aka 10) / 2." `flowers` will equal 5 after this.
 
