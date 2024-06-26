@@ -43,6 +43,8 @@ int d = (a + b) / 2;     // d = 10
 // don't confuse comments // with division /.
 ```
 
+Just like with math, we need to use parenthesis to show order of operations. `d = a + b / 2` will equal 37.5, while `d = (a + b) / 2` equals 10.
+
 ***
 **Homework:**
 
@@ -60,4 +62,3 @@ int c = 20 * 10;
 
 ***
 
-Hello!
