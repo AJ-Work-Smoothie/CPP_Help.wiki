@@ -6,9 +6,9 @@
 * `git init`
 ### Stage and commit everything
 * `git add .`
-* `git commit -m "First Commit Message"
+* `git commit -m "First Commit Message"`
 ### Connect Github & push
 * `git branch -M main`
 * `git remote add origin <ssh address>`
 * `git push -u origin main`
-### If it doesn't upload, it's because you already have file. Erase them and force upload with `--force` as an arg on `git push`
+##### If it doesn't upload, it's because you already have file. Erase them and force upload with `--force` as an arg on `git push`
