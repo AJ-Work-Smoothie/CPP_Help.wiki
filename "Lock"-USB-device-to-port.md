@@ -1,0 +1,1 @@
+So it doesn't seem like you can exactly lock down the ports, but what you can do is assign a name (alias if you will) to a particular device. Then instead of using `/dev/ttyUSB0` you could use `/dev/tty<MY_DEVICE_NAME>`.
