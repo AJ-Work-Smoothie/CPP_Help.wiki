@@ -6,5 +6,9 @@ This short guide will show you how to assign a USB device to a port - kinda. It 
     * `idProduct=7523`
 3. Create a new rules file. Use a higher number so that the other more important rules happen first `sudo nano /etc/udev/rules.d/99-usb-serial.rules`
     * Add this for vendor & product: `SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", SYMLINK+="ttyASA"`
-    * Or if you have a serial number: SUBSYSTEM=="tty", ATTRS{serial}=="G21CE9451", SYMLINK+="ttyDLScan"
+    * Or if you have a serial number: `SUBSYSTEM=="tty", ATTRS{serial}=="G21CE9451", SYMLINK+="ttyDLScan"`
+4. `CTRL+X`, `Y`, `Enter` to save
+5. `sudo udevadm control --reload-rules` & `sudo udevadm trigger`
+6. Check the name you just setup: `ls -l /dev/ttyASA` and it should point to the correct port.
+
  
