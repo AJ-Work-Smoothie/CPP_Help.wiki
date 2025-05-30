@@ -29,8 +29,8 @@ s.shrink_to_fit();   // reduce capacity to size
 ```
 ## ✂️ Modification
 ```
-s.clear();                       // erase all content
-s += "world";                    // append
+s.clear();                      // erase all content
+s += "world";                   // append
 s.append("!!!");                // append string
 s.append("xyz", 2);             // append 2 characters: "xy"
 s.insert(2, "INSERT");          // insert at index
