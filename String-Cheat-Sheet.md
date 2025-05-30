@@ -70,7 +70,7 @@ std::stol("42");               // long
 std::stof("3.14");             // float
 std::stod("3.14");             // double
 ```
-## 🛠️ Iterators
+## ➕ Iterators
 ```
 s.begin();                     // iterator to first char
 s.end();                       // one-past-last
