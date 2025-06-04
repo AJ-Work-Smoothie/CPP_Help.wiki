@@ -1,121 +1,24 @@
+### Setup a script to upload to the Arduino
 
-# 🚀 Uploading Arduino Code from a Raspberry Pi (Full Guide)
-
-This guide walks you through setting up and using `arduino-cli` to compile and upload Arduino sketches directly from a Raspberry Pi (e.g., Pi 4B). No Arduino IDE needed.
-
----
-
-## 🧰 Prerequisites
-
-### 📦 Install Arduino CLI
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
+1. Create a new folder and a sketch.ino. **Remember, the folder name must match the sketch name!**
+2. Create a script file named something like `jbus.sh`
+3. Populate with the following:
 ```
+PORT="/dev/ttyASA"
+SKETCH_DIR="/home/ajrob/Desktop/XT7_RT/XT7_Arduino/Jbus_A"
+BUILD_DIR="/home/ajrob/Desktop/XT7_RT/XT7_Arduino/Jbus_A/build"
+FQBN="arduino:avr:nano"
 
-(Optional: move it to your path)
-
-```bash
-mkdir -p ~/.local/bin
-mv arduino-cli ~/.local/bin/
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
-```
-
----
-
-## 🧠 Setup Arduino CLI
-
-### ✅ Initialize CLI
-
-```bash
-arduino-cli config init
-```
-
-This creates the `~/.arduino15/` config directory.
-
-### ✅ Install AVR Core (Nano, Uno, etc.)
-
-```bash
-arduino-cli core update-index
-arduino-cli core install arduino:avr
-```
----
-
-## 🛠️ Uploading Manually
-
-### 🔌 Find your Arduino's port:
-
-```bash
-ls /dev/ttyUSB* /dev/ttyACM*
-```
-
-Typical result: `/dev/ttyUSB0` or `/dev/ttyACM0`
-
-### ⚙️ Compile the sketch:
-cd into the directory containing your sketch
-```bash
-arduino-cli compile --fqbn arduino:avr:nano sketch.ino
-```
-
-> For old-bootloader Nanos, use:  
-> `arduino:avr:nano:cpu=atmega328old`
-
-### 🔁 Upload to Arduino:
-
-```bash
-arduino-cli upload --fqbn arduino:avr:nano -p /dev/ttyUSB0 ~/Arduino/MySketch
-```
-
----
-
-## 🔄 Create a Reusable Upload Script
-
-Create a file named `upload.sh` in the same folder as your sketch:
-
-```bash
-#!/bin/bash
-
-SKETCH_DIR="$(dirname "$(realpath "$0")")"
-BUILD_DIR="$SKETCH_DIR/build"
-PORT="/dev/ttyUSB0"
-FQBN="arduino:avr:nano"  # or nano:cpu=atmega328old
-
+# Compile
 arduino-cli compile --fqbn $FQBN --build-path $BUILD_DIR $SKETCH_DIR
+
+# Upload
 arduino-cli upload --fqbn $FQBN -p $PORT --input-dir $BUILD_DIR --verbose
 ```
 
-Make it executable:
+### Make it executable
+Make sure you cd into the proper directory containing your script file
+`chmod +x jbus.sh`
 
-```bash
-chmod +x upload.sh
-```
-
-Then run it:
-
-```bash
-./upload.sh
-```
-
----
-
-## 🧪 Tips & Troubleshooting
-
-- **Nano using old bootloader?** Use `:cpu=atmega328old` and `-b57600` in manual `avrdude`
-- **Board port keeps changing?** Use `ls /dev/ttyUSB*` before upload
-- **Don't see `.hex` file?** Use `--build-path` to force a known output folder
-- **`Serial` undefined in VS Code?**
-  - Include `#include <Arduino.h>`
-  - Make sure IntelliSense knows the core paths and defines
-- **Want stable port name?** Use a `udev` rule or dynamic port detection script
-
----
-
-## ✅ You’re Done!
-
-You can now:
-- Write and edit Arduino code from your Pi
-- Compile it with full C++ power (g++, threads, etc.)
-- Upload it directly to your Nano or Uno with one script
-
-All without opening the Arduino IDE ever again. 💥
+### Run the scrip
+In the proper directory, just bash: `./jbus.sh`
