@@ -32,3 +32,4 @@ In the proper directory, just bash: `./jbus.sh`
     - `Enter`
     - `Ctrl + X`
     - `source ~/.bashrc`
+### Bash `scriptName` anytime to run the script
