@@ -40,32 +40,6 @@ This creates the `~/.arduino15/` config directory.
 arduino-cli core update-index
 arduino-cli core install arduino:avr
 ```
-
----
-
-## 📂 Create a New Sketch
-
-```bash
-mkdir -p ~/Arduino/MySketch
-arduino-cli sketch new ~/Arduino/MySketch
-```
-
-Edit the `.ino` file:
-
-```cpp
-// ~/Arduino/MySketch/MySketch.ino
-void setup() {
-  pinMode(13, OUTPUT);
-}
-
-void loop() {
-  digitalWrite(13, HIGH);
-  delay(500);
-  digitalWrite(13, LOW);
-  delay(500);
-}
-```
-
 ---
 
 ## 🛠️ Uploading Manually
@@ -79,9 +53,9 @@ ls /dev/ttyUSB* /dev/ttyACM*
 Typical result: `/dev/ttyUSB0` or `/dev/ttyACM0`
 
 ### ⚙️ Compile the sketch:
-
+cd into the directory containing your sketch
 ```bash
-arduino-cli compile --fqbn arduino:avr:nano ~/Arduino/MySketch
+arduino-cli compile --fqbn arduino:avr:nano sketch.ino
 ```
 
 > For old-bootloader Nanos, use:  
