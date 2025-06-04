@@ -20,5 +20,5 @@ arduino-cli upload --fqbn $FQBN -p $PORT --input-dir $BUILD_DIR --verbose
 Make sure you cd into the proper directory containing your script file
 `chmod +x jbus.sh`
 
-### Run the scrip
+### Run the script
 In the proper directory, just bash: `./jbus.sh`
