@@ -24,7 +24,7 @@ Make sure you cd into the proper directory containing your script file
 In the proper directory, just bash: `./jbus.sh`
 
 ### Create an alias
-1. `nano ./bashrc`
+1. `nano ~/.bashrc`
 2. Scroll to the bottom of the file
 3. add `alias aliasName='~/Desktop/Path/To/Script.sh'` e.g. `alias avrbeans='~/Desktop/XT7_RT/XT7_Arduino/scripts/avrbeans.sh'`
 4. The following saves the file and reloads it
