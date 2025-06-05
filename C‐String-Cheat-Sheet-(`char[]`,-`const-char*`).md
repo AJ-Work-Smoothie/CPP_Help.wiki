@@ -22,6 +22,13 @@ These functions come from `<string.h>` and `<stdlib.h>`, perfect for AVR platfor
 | `strrchr(s, c)` | Last occurrence of `c` | |
 | `strstr(s, sub)` | Find substring | `strstr("beans", "an")` |
 
+These functions return a pointer to the first match. See the following example to use as index:
+```
+const char* msg = "Hello World";
+const char* ptr = strchr(msg, 'W');  // points to 'W' in "World"
+int index = ptr - msg;  // Gives you the index of 'W' (which is 6)
+```
+
 ## 🧪 Memory Helpers
 
 | Function | Purpose | Example |
