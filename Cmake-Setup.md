@@ -74,3 +74,5 @@ make
 
 - `cmake ..` makes all the cmake files into the current folder
 - `build` actually compiles everything down into an executable file
+
+> You cannot use ~/Desktop etc in CMake. Yep I know. Use the full path
