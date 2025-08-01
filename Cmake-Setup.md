@@ -1,7 +1,8 @@
-### Setting up Cmmake doesn't have to be hard!
+# 🛠 Setting up CMake Doesn't Have to Be Hard!
 
-In the folder that houses your (main) test.cpp, create a file called `CMakeLists.txt` and copy the following into it: 
-```
+In the folder that houses your (main) `test.cpp`, create a file called `CMakeLists.txt` and copy the following into it:
+
+```cmake
 cmake_minimum_required(VERSION 3.10)
 project(test)
 
@@ -26,23 +27,50 @@ target_link_libraries(test
     pthread
     ${SRC_DIR}/synergy/libsynergy.a
 )
-
 ```
-### Let's get a description of those things:
-- `project(test)` – Names the project
-- `set(CMAKE_CXX_STANDARD 17)` – Forces compilation to use C++17
-- `add_executable(test test.cpp)` – Compiles test.cpp into a binary also named test
-- `include_directories(...)` – Adds directories to the compiler’s header search path so #includes  work.
-  - To add a folder that's withing the cmake source directory, use `include_directories(${CMAKE_SOURCE_DIR}/yourfolder)` 
-  - If your .cpps are in another location, use a path instead like this: `include_directories(path_to_folder)`
-- `add_executable(test ...)` – Builds a binary named test from test.cpp and other .cpp sources.
-- `target_link_libraries(...)` – Links against system libraries (modbus, pthread) and a static library archive (libsynergy.a).
 
-### To build and run:
+---
 
-Bash `mkdir -p build` first if you don't have a build folder yet, and cd into it with `cd build`
-```
+## Line-by-Line Explanation
+
+- `cmake_minimum_required(VERSION 3.10)`  
+  Ensures you're using at least version 3.10 of CMake.
+
+- `project(test)`  
+  Names your project. It can be anything.
+
+- `set(CMAKE_CXX_STANDARD 17)`  
+  Forces the compiler to use C++17 standard.
+
+- `set(SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../src)`  
+  Defines a reusable variable `SRC_DIR` that points one level up to your `src/` directory.
+
+- `include_directories(${SRC_DIR})`  
+  Adds all subfolders inside `src/` to your include path so your `#include "serial/usbserial.h"` style headers resolve.
+
+- `add_executable(test ...)`  
+  This tells CMake to build an executable called `test` using the listed `.cpp` files.
+
+- `${SRC_DIR}/serial/readTerminal.cpp` and `${SRC_DIR}/serial/usbserial.cpp`  
+  These are source files outside the local folder — pulled in for compilation.
+
+- `target_link_libraries(test ...)`  
+  Links your `test` binary against:
+  - `modbus`: for Modbus communication
+  - `pthread`: for POSIX threading
+  - `${SRC_DIR}/synergy/libsynergy.a`: your in-house static library
+
+---
+
+## 🚀 Build & Run
+
+Make a `build/` folder if it doesn’t exist: `mkdir -p build` and `cd build` into it
+
+```bash
 cmake ..
 make
 ./test
 ```
+
+- `cmake ..` makes all the cmake files into the current folder
+- `build` actually compiles everything down into an executable file
