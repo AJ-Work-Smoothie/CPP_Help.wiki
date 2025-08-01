@@ -1,3 +1,4 @@
+```
 #include <thread>
 #include "serial/readTerminal.cpp"
   readTerminal terminal;
@@ -29,3 +30,4 @@ int main()
   arduino.closePort();
   return 0;
 }
+```
