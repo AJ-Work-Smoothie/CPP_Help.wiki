@@ -76,3 +76,26 @@ make
 - `build` actually compiles everything down into an executable file
 
 > You cannot use ~/Desktop etc in CMake. Yep I know. Use the full path
+
+In VScode make sure that you have a c_cpp_properties.json setup. It should look something like this:
+
+```
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/../XT7_RT/src"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-arm"
+        }
+    ],
+    "version": 4
+}
+```
+> The recursive search for intellesense doesn't usually work? `"${workspaceFolder}/../XT7_RT/src"` manually directs it to the right place so that your .h includes work.
