@@ -45,6 +45,15 @@ int index = ptr - msg;  // Gives you the index of 'W' (which is 6)
 | `strtol(s, nullptr, base)` | Convert string to long | `strtol("1A", nullptr, 16)` → `26` |
 | `sprintf(buf, "...", ...)` | Format data into string | `sprintf(buf, "%d", x);` |
 
+## 🔄 String ↔ Char Conversions
+
+| Task | Code |
+|------|------|
+| `char` to `string` | `std::string(1, c);` |
+| `string` to `char` (first) | `char c = s[0];` |
+| `const char*` to `string` | `std::string(s);` |
+| `string` to `const char*` | `s.c_str();` |
+
 ## ⚠️ Notes
 
 - `strtok()` exists, but it **modifies** the input string and is not thread-safe.
