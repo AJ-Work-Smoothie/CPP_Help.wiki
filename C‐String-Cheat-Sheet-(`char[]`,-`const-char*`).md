@@ -45,15 +45,6 @@ int index = ptr - msg;  // Gives you the index of 'W' (which is 6)
 | `strtol(s, nullptr, base)` | Convert string to long | `strtol("1A", nullptr, 16)` → `26` |
 | `sprintf(buf, "...", ...)` | Format data into string | `sprintf(buf, "%d", x);` |
 
-## 🔄 String ↔ Char Conversions
-
-| Task | Code |
-|------|------|
-| `char` to `string` | `std::string(1, c);` |
-| `string` to `char` (first) | `char c = s[0];` |
-| `const char*` to `string` | `std::string(s);` |
-| `string` to `const char*` | `s.c_str();` |
-
 ## ⚠️ Notes
 
 - `strtok()` exists, but it **modifies** the input string and is not thread-safe.
@@ -63,3 +54,29 @@ int index = ptr - msg;  // Gives you the index of 'W' (which is 6)
 ---
 
 These functions are lightweight, fast, and perfect for memory-constrained AVR microcontrollers.
+
+---
+
+# 🔄 String ↔ Char Conversions Cheat Sheet (C++ & C-style)
+
+These conversions are useful when switching between `std::string`, `char`, and `const char*`, especially when interfacing between C++ and C libraries or microcontroller code.
+
+## 🔄 Conversion Table with Examples
+
+| Task | Code | Example |
+|------|------|---------|
+| `char` to `std::string` | `std::string(1, c);` | `char c = 'A'; std::string s(1, c);  // s == "A"` |
+| `std::string` to `char` (first character) | `char c = s[0];` | `std::string s = "Hi"; char c = s[0];  // c == 'H'` |
+| `const char*` to `std::string` | `std::string(s);` | `const char* raw = "Hello"; std::string s(raw);` |
+| `std::string` to `const char*` | `s.c_str();` | `std::string s = "USB"; const char* c = s.c_str();` |
+
+## ⚠️ Notes
+
+- `std::string(1, c)` creates a one-character string from any `char`
+- `s[0]` accesses the first character — always make sure the string isn’t empty!
+- `c_str()` returns a **read-only C-style string** — don't modify it
+- To get a **modifiable** `char*`, use `strdup(s.c_str())`, but remember to `free()` it
+
+---
+
+These conversions are super common when writing C++ code for microcontrollers or low-level serial protocols.
