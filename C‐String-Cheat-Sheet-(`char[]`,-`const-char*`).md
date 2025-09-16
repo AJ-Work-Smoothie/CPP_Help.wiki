@@ -41,9 +41,25 @@ int index = ptr - msg;  // Gives you the index of 'W' (which is 6)
 
 | Function | Purpose | Example |
 |----------|---------|---------|
-| `atoi(s)` | Decimal string → int | `atoi("42")` → `42` |
-| `strtol(s, nullptr, base)` | Convert string to long | `strtol("1A", nullptr, 16)` → `26` |
-| `sprintf(buf, "...", ...)` | Format data into string | `sprintf(buf, "%d", x);` |
+| `atoi(s)` | Decimal string → `int` | `atoi("42")` → `42` |
+| `atol(s)` | Decimal string → `long` | `atol("12345")` → `12345L` |
+| `atof(s)` | Decimal string → `float/double` | `atof("3.14")` → `3.14` |
+| `strtol(s, end, base)` | String → `long` with base (2–36) | `strtol("1A", nullptr, 16)` → `26` |
+| `strtoul(s, end, base)` | String → `unsigned long` | `strtoul("FF", nullptr, 16)` → `255` |
+| `strtod(s, end)` | String → `double` (supports decimals/exponent) | `strtod("2.5e2", nullptr)` → `250.0` |
+| `itoa(i, buf, base)` | `int` → string (base 2–36) | `itoa(255, buf, 10)` → `"255"` |
+| `utoa(u, buf, base)` | `unsigned int` → string | `utoa(42, buf, 10)` → `"42"` |
+| `ltoa(l, buf, base)` | `long` → string | `ltoa(1024, buf, 16)` → `"400"` |
+| `ultoa(ul, buf, base)` | `unsigned long` → string | `ultoa(65535, buf, 10)` → `"65535"` |
+| `dtostrf(f, width, prec, buf)` | `double/float` → string with formatting | `dtostrf(3.1415, 6, 2, buf)` → `"  3.14"` |
+| `sprintf(buf, fmt, ...)` | Format data into string (⚠ unsafe, may overflow buffer) | `sprintf(buf, "%d", x);` |
+| `snprintf(buf, size, fmt, ...)` | Safe version of `sprintf` with size limit | `snprintf(buf, sizeof(buf), "%04X", 255)` → `"00FF"` |
+
+### Notes
+- `itoa`, `utoa`, `ltoa`, `ultoa`, `dtostrf` are Arduino-friendly helpers not always present in plain C.
+- Always prefer `snprintf` over `sprintf` to avoid buffer overflow.
+- `end` in `strtol`, `strtoul`, `strtod` can be a pointer to get where parsing stopped. Use `nullptr` if you don’t care.
+
 
 ## ⚠️ Notes
 
