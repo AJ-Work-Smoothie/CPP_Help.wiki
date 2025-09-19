@@ -1,6 +1,23 @@
-# 🧠 AVR C-String Cheat Sheet (`char[]`, `const char*`)
+# 🧠 AVR C-String Cheat Sheet
 
 These functions come from `<string.h>` and `<stdlib.h>`, perfect for AVR platforms like the Arduino Uno, Nano, and Mega.
+
+
+## ✨ Creating Strings
+
+| Method | Example | Notes |
+|--------|---------|-------|
+| String literal | `const char* s = "Hello";` | Lives in flash/ROM, **read-only** |
+| Fixed buffer init | `char buf[10] = "Hi";` | Stored in RAM, auto null-terminated |
+| Empty buffer | `char buf[32] = {0};` | Zero-initialized, safe for writing later |
+| Manual fill | `char buf[6]; buf[0] = 'H'; buf[1] = 'i'; buf[2] = '\0';` | Build char by char |
+| From number | `char buf[6]; utoa(123, buf, 10);` | Converts number → string |
+| Safe formatting | `char buf[16]; snprintf(buf, sizeof(buf), "X=%d", 42);` | Preferred for dynamic strings |
+
+⚠️ Always ensure you leave room for the `'\0'` terminator at the end!
+
+---
+
 
 ## 📋 Basic String Functions
 
