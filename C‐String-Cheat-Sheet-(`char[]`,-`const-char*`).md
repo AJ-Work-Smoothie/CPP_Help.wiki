@@ -38,6 +38,7 @@ char words[MAX_STRINGS][MAX_LEN] = {
 for (int i = 0; i < MAX_STRINGS; i++) {
   Serial.println(words[i]);
 }
+```
 
 
 
