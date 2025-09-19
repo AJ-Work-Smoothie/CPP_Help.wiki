@@ -18,6 +18,28 @@ These functions come from `<string.h>` and `<stdlib.h>`, perfect for AVR platfor
 
 ---
 
+## 🗂️ Arrays of Strings (C-style)
+
+On AVR we don’t have `std::vector<std::string>`. Instead we use **2D char arrays** (mutable) or **arrays of pointers** (read-only).
+
+### 1. 2D Char Array (mutable strings)
+
+```cpp
+#define MAX_STRINGS 4
+#define MAX_LEN     16
+
+char words[MAX_STRINGS][MAX_LEN] = {
+  "Hello",
+  "World",
+  "Beans",
+  "Bark"
+};
+
+for (int i = 0; i < MAX_STRINGS; i++) {
+  Serial.println(words[i]);
+}
+
+
 
 ## 📋 Basic String Functions
 
