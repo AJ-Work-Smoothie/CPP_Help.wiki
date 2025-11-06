@@ -29,6 +29,7 @@ A **duration** represents a quantity of time — like seconds, milliseconds, or 
   ```cpp
   day = std::chrono::duration_cast<std::chrono::hours>(my_seconds);
   ```
+- Duration is an object. So you can't do `int x = duration`. You must use `duration.count()`. This will return the duration count (type is determined how the duration was calculated). If your duration is in ms, you can do `if (duration.count() > 5000)` to check ms. However, if you want to compare two different durations, there's no need to use `.count()`. In fact, chrono will deduce the duration types and do the math accordingly. So if durS = 2s and durmS = 3000, you can do `if (durS > durmS);`
 
 ---
 
