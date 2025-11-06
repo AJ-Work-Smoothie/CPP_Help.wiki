@@ -96,10 +96,6 @@ std::cout << duration_cast<seconds>(dur).count() << "s\n";
 
 # Pass-anything `<chrono>` arguments (durations, clocks, time points)
 
-> C++ reference cheatsheet (PiLC). Short, copy‑pasteable patterns to make **any** duration/time point/clock “argument‑passable.”
-
----
-
 ## 0) TL;DR prototypes
 
 ```cpp
