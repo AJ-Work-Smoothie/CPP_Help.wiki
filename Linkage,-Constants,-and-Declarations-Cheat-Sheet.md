@@ -117,7 +117,7 @@ int counter = 0;
 - Classic C-style global sharing
 
 ### Use When
-- Variable must be mutable
+- Variable must be mutable (mutable = can change at runtime)
 - Single shared instance is required
 - Hardware state, global system flags
 
