@@ -216,3 +216,87 @@ static int counter = 0; // ❌ works, but hides bugs
 
 **Miranda-approved** ✔  
 If this rulebook feels annoying, that means you’re doing real C++.
+
+---
+
+## `inline` vs `extern` Variables (Direct Comparison)
+
+Both `inline` and `extern` create **one shared variable** across all `.cpp` files.
+The difference is **where and how the definition exists**.
+
+### Side-by-Side Comparison
+
+| Feature | `extern` | `inline` (C++17+) |
+|------|--------|------------------|
+| Definition location | Exactly ONE `.cpp` | In the header |
+| Header contains | Declaration only | Full definition |
+| Storage | One shared instance | One shared instance |
+| ODR-safe | Yes (if done correctly) | Yes (guaranteed) |
+| Requires `.cpp` file | ✅ Yes | ❌ No |
+| Style | Traditional / explicit | Modern / header-only |
+| Best for | Core system state | Small shared utilities |
+
+---
+
+### `extern` Example (Explicit Ownership)
+
+```cpp
+// system_state.h
+#pragma once
+extern int systemState;
+```
+
+```cpp
+// system_state.cpp
+#include "system_state.h"
+int systemState = 0;
+```
+
+```cpp
+// any.cpp
+systemState++;
+```
+
+**Mental model:**  
+> “This variable lives in exactly one place. Everyone else references it.”
+
+---
+
+### `inline` Example (Header-Only)
+
+```cpp
+// system_state.h
+#pragma once
+inline int systemState = 0;
+```
+
+```cpp
+// any.cpp
+systemState++;
+```
+
+**Mental model:**  
+> “This variable is defined everywhere, but the linker merges it into one.”
+
+---
+
+### Choosing Between Them
+
+| Situation | Use |
+|--------|-----|
+| Global system state | `extern` |
+| Hardware / machine mode | `extern` |
+| Header-only library | `inline` |
+| Utility counters / flags | `inline` |
+| If unsure | `extern` |
+
+---
+
+### Important Notes
+
+- `inline` **does not** mean faster
+- `inline` **does not** imply compile-time constant
+- Both create **one shared object**
+- Overusing either = global-state risk
+
+---
