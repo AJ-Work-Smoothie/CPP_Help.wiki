@@ -7,6 +7,7 @@
 
 ## The script:
 
+```
 #!/bin/bash
 
 cd /home/ajrob/Desktop/XT7_RT/build
@@ -14,7 +15,6 @@ cmake ..
 make
 sudo ./main
 
-```
 # Make it executable
 # chmod +x ~/Desktop/XT7_RT/scripts/beans.sh
 # Then make it a global alias. We are going to add it in ~/.bashrc
