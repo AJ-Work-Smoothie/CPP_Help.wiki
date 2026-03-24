@@ -1,7 +1,7 @@
-# 🕒 C++ `<chrono>` Timer Library Overview (Updated)
+# 🕒 C++ `<chrono>` Timer Library Overview (Corrected)
 
-This document includes **correct casting rules for comparisons**, which
-are critical when building timers.
+This document reflects **accurate comparison rules** for chrono
+durations.
 
 The `<chrono>` library is built around three core concepts:
 
@@ -23,15 +23,13 @@ Template definition:
     class duration;
 
 -   `Rep` = numeric storage type (`int`, `double`, etc.)
--   `Period` = tick size (`std::milli`, `std::micro`, etc.)
+-   `Period` = tick size (`std::ratio`, `std::milli`, etc.)
 
-Example:
+Example (full types):
 
 ``` cpp
-using namespace std::chrono_literals;
-
-auto a = 5s;      // duration<int, ratio<1>>
-auto b = 500ms;   // duration<int, milli>
+std::chrono::duration<long long, std::ratio<1,1>> a{5};      // 5s
+std::chrono::duration<long long, std::ratio<1,1000>> b{500}; // 500ms
 ```
 
 ------------------------------------------------------------------------
@@ -54,66 +52,62 @@ auto s = std::chrono::duration_cast<std::chrono::seconds>(ms);
 
 ------------------------------------------------------------------------
 
-# ⚠️ CRITICAL: Comparing Durations (New Section)
+# ⚖️ Comparing Durations (Corrected)
 
-## ❌ This is NOT safe practice:
+## ✅ This is VALID and SAFE
 
 ``` cpp
 if (elapsed >= timeout)
 ```
 
-Even though it *may* compile, it compares:
+C++ guarantees this works because `std::chrono::duration` comparisons:
 
--   `steady_clock::duration`
--   `duration<Rep, Period>`
+-   Convert both sides to a **common_type**
+-   Perform a safe comparison
 
-Those are not guaranteed to be the same type.
+So mixed types like:
 
-Different clocks, platforms, or `Rep` types can cause: - silent
-truncation - narrowing - ambiguous overloads - platform-dependent
-failures
+``` cpp
+steady_clock::duration  vs  milliseconds
+```
+
+are handled correctly by the standard.
 
 ------------------------------------------------------------------------
 
-## ✅ ALWAYS normalize before comparison
+## ⚠️ When to Normalize (Best Practice)
 
-Correct pattern:
+You *may* want to normalize:
 
 ``` cpp
-auto elapsed = clock::now() - startTime;
 auto wait = std::chrono::duration_cast<clock::duration>(timeout);
 
 if (elapsed >= wait)
-{
-    ...
-}
 ```
 
 ### Why?
 
-Because now you're comparing:
-
-    clock::duration  vs  clock::duration
-
-Same type. Safe. Portable. Deterministic.
+-   Ensures both values use **same tick representation**
+-   Avoids mixing **float + integer durations**
+-   Makes behavior explicit and reviewable
+-   Controls rounding in one place
 
 ------------------------------------------------------------------------
 
 ## 🧠 Rule To Remember
 
-> If two durations meet in a comparison, cast one explicitly.
-
-Normalize at the boundary of your function.
+> Comparing durations is safe.\
+> Normalize only when you want explicit control or consistency.
 
 ------------------------------------------------------------------------
 
 # 🧭 Clocks
 
   Clock                     Purpose
-  ------------------------- ------------------------------
+  ------------------------- ----------------------------
   `steady_clock`            Monotonic, best for timers
   `system_clock`            Wall clock time
-  `high_resolution_clock`   Alias to smallest tick clock
+  `high_resolution_clock`   Highest resolution (alias)
 
 Use `steady_clock` for timers:
 
@@ -125,13 +119,11 @@ auto now = std::chrono::steady_clock::now();
 
 # 📍 Time Points
 
-Time points come from clocks:
-
 ``` cpp
 auto start = std::chrono::steady_clock::now();
 ```
 
-Subtracting time points gives a duration:
+Subtracting:
 
 ``` cpp
 auto elapsed = std::chrono::steady_clock::now() - start;
@@ -139,7 +131,7 @@ auto elapsed = std::chrono::steady_clock::now() - start;
 
 ------------------------------------------------------------------------
 
-# 🧮 Timer Pattern (Correct Version)
+# 🧮 Timer Pattern (Clean Version)
 
 ``` cpp
 using clock = std::chrono::steady_clock;
@@ -150,9 +142,8 @@ template<class Rep, class Period>
 bool check(std::chrono::duration<Rep, Period> timeout)
 {
     auto elapsed = clock::now() - start;
-    auto wait = std::chrono::duration_cast<clock::duration>(timeout);
 
-    if (elapsed >= wait)
+    if (elapsed >= timeout) // perfectly valid
     {
         start = clock::now();
         return true;
@@ -163,26 +154,37 @@ bool check(std::chrono::duration<Rep, Period> timeout)
 
 ------------------------------------------------------------------------
 
-# 🚫 Clock Mixing Rule
-
-You cannot subtract time points from different clocks.
-
-This is illegal:
+## 🧪 When to Cast (Example)
 
 ``` cpp
-steady_clock::now() - system_clock::now(); // ❌
-```
+auto timeout = std::chrono::duration<double, std::milli>{1.5};
 
-Clock types must match.
+auto wait = std::chrono::duration_cast<clock::duration>(timeout);
+
+if (elapsed >= wait)
+{
+    ...
+}
+```
 
 ------------------------------------------------------------------------
 
-# 🧠 Practical Embedded Rule (Rotary Table / Pi Code)
+# 🚫 Clock Mixing Rule
 
--   Always compare `clock::duration` to `clock::duration`
--   Always use `steady_clock` for timing
--   Normalize durations at function boundaries
--   Never rely on implicit conversions
+``` cpp
+steady_clock::now() - system_clock::now(); // ❌ illegal
+```
+
+Clocks must match.
+
+------------------------------------------------------------------------
+
+# 🧠 Practical Embedded Rule (Your Use Case)
+
+-   Use `steady_clock` for timing
+-   Direct comparisons are fine for integer durations
+-   Normalize when using floats or external inputs
+-   Avoid unnecessary casting noise
 
 ------------------------------------------------------------------------
 
@@ -190,11 +192,12 @@ Clock types must match.
 
 ✔ Duration = number × period\
 ✔ Subtract time_points → duration\
-✔ Use `.count()` only when extracting raw number\
-✔ Use `duration_cast` for unit conversion\
-✔ **Always cast before comparing durations of different types**\
+✔ Chrono comparisons are safe across types\
+✔ `duration_cast` is for control, not correctness\
+✔ Use `steady_clock` for timers\
 ✔ Never mix clocks
 
 ------------------------------------------------------------------------
 
-You now have correct, portable, production-safe chrono timer rules.
+This version reflects **actual chrono guarantees + practical engineering
+guidance**.
