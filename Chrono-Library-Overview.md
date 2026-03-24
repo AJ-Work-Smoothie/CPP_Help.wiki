@@ -52,11 +52,13 @@ auto s = std::chrono::duration_cast<std::chrono::seconds>(ms);
 
 ------------------------------------------------------------------------
 
-# ⚖️ Comparing Durations (Corrected)
+# ⚖️ Comparing Durations
 
 ## ✅ This is VALID and SAFE
 
 ``` cpp
+auto elapsed = clock::now() - startTime;
+static constexpr std::chrono::microseconds timeout{1500};
 if (elapsed >= timeout)
 ```
 
