@@ -58,7 +58,7 @@ auto s = std::chrono::duration_cast<std::chrono::seconds>(ms);
 
 ``` cpp
 auto elapsed = clock::now() - startTime;
-static constexpr std::chrono::microseconds timeout{1500};
+static constexpr std::chrono::milliseconds timeout{1500};
 if (elapsed >= timeout)
 ```
 
