@@ -5,8 +5,8 @@ durations.
 
 The `<chrono>` library is built around three core concepts:
 
--   **Durations** --- represent a span of time\
--   **Clocks** --- provide current time\
+-   **Durations** --- represent a span of time
+-   **Clocks** --- provide current time
 -   **Time points** --- specific instants from clocks
 
 ------------------------------------------------------------------------
